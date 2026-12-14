@@ -35,7 +35,7 @@ assets/           Logo, favicon and the two hero pictures (day + night), all SVG
 - **Services** → each service is a block in `services.html` (copy one to add another). The "What We Do" strip and the "More From Databrix" cards are in `index.html`, and the contact-form dropdown is in `contact.html`.
 - **Logo** → `assets/logo.svg` (wordmark) and `assets/favicon.svg` (icon). The logo in the header is drawn as vector paths, so it does not depend on any font.
 - **Colours** → the `:root` / `[data-theme='dark']` variables at the top of `css/styles.css` (`--accent` is the teal).
-- **Contact form** → works by opening the visitor's email app. For a real "send" button, make a free form at formspree.io and paste its URL into `formEndpoint` in `js/config.js`. The pricing buttons open the form with that plan already selected.
+- **Contact form** → Web3Forms receives inquiries using the public access key in `contact.html`. The pricing buttons preselect a plan. The optional `formEndpoint` in `js/config.js` only controls the newsletter.
 - **Header / footer text** → these are repeated in each `.html` file; use VS Code's *Replace in Files* (Ctrl+Shift+H).
 
 ## Review before going live

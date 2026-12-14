@@ -21,9 +21,6 @@ window.DATABRIX_CONFIG = {
   tiktok: '',
   github: '',                                                                 // e.g. 'https://github.com/yourname'
 
-  // ---- Contact form ----
-  // The form works out of the box by opening the visitor's email app (mailto).
-  // For a real "send" button without email apps, create a free form at https://formspree.io
-  // and paste its URL here, e.g. 'https://formspree.io/f/xxxxxxxx'
+  // Optional newsletter endpoint. The contact form uses Web3Forms in contact.html.
   formEndpoint: ''
 };

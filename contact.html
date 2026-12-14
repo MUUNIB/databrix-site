@@ -87,7 +87,11 @@
     </div>
     <div class="form-card reveal">
       <h2>Send Us a Message</h2>
-      <form id="contact-form" novalidate>
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="post">
+        <input type="hidden" name="access_key" value="f3407e45-1335-4373-98c8-efdfae5a624f">
+        <input type="hidden" name="subject" value="New Project Inquiry | DataBrix">
+        <input type="hidden" name="from_name" value="DataBrix Website">
+        <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
         <div class="form-row">
           <div class="field"><label for="f-name">Full Name</label><input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Your name"></div>
           <div class="field"><label for="f-email">Email Address</label><input id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
@@ -100,7 +104,7 @@
         </div>
         <div class="field"><label for="f-details">Project Details</label><textarea id="f-details" name="details" required placeholder="Tell us about your project: what you need, and (for data work) where your data lives today."></textarea></div>
         <button class="btn btn-primary btn-block" type="submit">Send Message <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
-        <div class="form-status" role="status" aria-live="polite"></div>
+        <div class="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
       </form>
     </div>
   </div>

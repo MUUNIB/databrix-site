@@ -324,6 +324,65 @@
     statusEl.textContent = 'Opening your email app… if nothing happens, write to ' + C.email;
     statusEl.classList.add('ok');
   }
+  function initContact(form) {
+    const button = $('button[type="submit"]', form);
+    const original = Array.from(button.childNodes);
+    const status = $('.form-status', form);
+    const fields = form.elements;
+    const inputs = Array.from(form.querySelectorAll('.field input, select, textarea'));
+
+    inputs.forEach(function (input) {
+      input.addEventListener('input', function () {
+        input.setCustomValidity('');
+        status.textContent = '';
+      });
+    });
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (button.disabled || fields.botcheck.checked) return;
+      for (const input of inputs) {
+        if (input.required && !input.value.trim()) input.setCustomValidity('Please fill out this field.');
+      }
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      data.set('name', fields.name.value.trim());
+      data.set('details', fields.details.value.trim());
+      data.set('replyto', fields.email.value.trim());
+      for (const key of ['service', 'budget']) {
+        if (!data.get(key)) data.set(key, 'Not specified');
+      }
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 30000);
+      button.disabled = true;
+      button.replaceChildren('Sending Message...');
+      inputs.forEach(input => input.disabled = true);
+      status.classList.remove('ok', 'err');
+      status.textContent = 'Sending Message...';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: controller.signal
+        });
+        if (!response.ok || (await response.json()).success !== true) throw new Error('Submission failed');
+        form.reset();
+        status.classList.add('ok');
+        status.textContent = 'Thank you for reaching out! Your message has been sent successfully. Our team will get back to you soon.';
+      } catch {
+        const link = document.createElement('a');
+        link.href = 'mailto:' + C.email;
+        link.textContent = C.email;
+        status.classList.add('err');
+        status.replaceChildren("We couldn't send your message. Please try again or contact us directly at ", link, '.');
+      } finally {
+        clearTimeout(timer);
+        inputs.forEach(input => input.disabled = false);
+        button.replaceChildren(...original);
+        button.disabled = false;
+      }
+    });
+  }
   function initForms() {
     var cf = $('#contact-form');
     if (cf) {
@@ -331,12 +390,8 @@
       var wanted = '';
       try { wanted = new URLSearchParams(location.search).get('service') || ''; } catch (e) {}
       if (wanted) $$('#f-service option').forEach(function (o) { if (o.getAttribute('data-slug') === wanted) o.selected = true; });
+      initContact(cf);
     }
-    if (cf) cf.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var st = $('.form-status', cf);
-      sendForm(cf, 'New project enquiry from ' + (cf.elements.name.value || 'website'), ['name', 'email', 'service', 'budget', 'details'], st, 'Thank you! Your message was sent. A reply is on its way.');
-    });
     var nf = $('#news-form');
     if (nf) nf.addEventListener('submit', function (e) {
       e.preventDefault();
