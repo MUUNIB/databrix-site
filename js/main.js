@@ -181,7 +181,6 @@
       raf = requestAnimationFrame(tick);
     }
     function animate() {
-      if (reduceMotion) { pos = target; render(); return; }
       if (!raf) { last = 0; raf = requestAnimationFrame(tick); }
     }
     function go(t) { target = t; animate(); }
@@ -190,7 +189,7 @@
       if (d > n / 2) d -= n; if (d < -n / 2) d += n;
       go(Math.round(target) + d);
     }
-    function play() { stop(); if (reduceMotion) return; timer = setInterval(function () { if (!paused && !drag && !document.hidden) go(Math.round(target) + 1); }, 5000); }
+    function play() { stop(); timer = setInterval(function () { if (!paused && !drag && !document.hidden) go(Math.round(target) + 1); }, 5000); }
     function stop() { if (timer) clearInterval(timer); }
 
     $('.carousel-arrow.prev', root).addEventListener('click', function () { go(Math.round(target) - 1); play(); });

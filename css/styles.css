@@ -208,11 +208,13 @@ h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.15; letter-spa
 
 /* ---------- Tech marquee ---------- */
 .marquee { padding: 2.2rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee-track { display: flex; gap: 1rem; width: max-content; animation: marquee 38s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee { user-select: none; -webkit-user-select: none; }
+.marquee-track { display: flex; gap: 1rem; width: max-content; animation: marquee 45s linear infinite; will-change: transform; }
 @keyframes marquee { to { transform: translateX(-50%); } }
-.tech { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.55rem 1.2rem 0.55rem 0.6rem; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 999px; font-weight: 600; font-size: 0.92rem; color: var(--text-secondary); }
-.tech b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 0.68rem; font-weight: 700; color: #fff; background: var(--c, var(--accent)); letter-spacing: 0; }
+.tech { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.5rem 1.2rem 0.5rem 0.65rem; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 999px; font-weight: 600; font-size: 0.92rem; color: var(--text-secondary); white-space: nowrap; }
+.tech-ico { width: 30px; height: 30px; display: grid; place-items: center; flex-shrink: 0; }
+.tech-ico img, .tech-ico svg { width: 26px; height: 26px; object-fit: contain; display: block; pointer-events: none; }
+[data-theme='dark'] .tech-ico img.inv { filter: invert(1); }
 
 /* ---------- Project carousel (3D ring, like the example) ---------- */
 .ring-wrap { position: relative; width: 100%; touch-action: pan-y; margin-top: 1rem; --cw: 320px; user-select: none; -webkit-user-select: none; }
@@ -542,9 +544,8 @@ html:not(.js) .ptabs { display: none; }
   .ptab { padding: 0.55rem 1rem; font-size: 0.82rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .marquee-track { animation: none; }
-  .js .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 /* ---------- Carousel wrapper (arrows sit relative to this) ---------- */
