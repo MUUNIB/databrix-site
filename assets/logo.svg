@@ -1,0 +1,8 @@
+<svg viewBox="-2 -14 204 62" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Databrix"><defs><linearGradient id="lgw32" gradientUnits="userSpaceOnUse" x1="112" y1="0" x2="196" y2="46"><stop offset="0" stop-color="#0e7490"/><stop offset="1" stop-color="#22c3dd"/></linearGradient></defs>
+  <g fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke="#1b1f6b"><circle cx="14" cy="32" r="10"/><path d="M24 6V42"/><circle cx="44" cy="32" r="10"/><path d="M54 22V42"/><path d="M70 11V36.5Q70 42 75.5 42H79M63 22H79"/><circle cx="97" cy="32" r="10"/><path d="M107 22V42"/></g>
+  <g fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" stroke="url(#lgw32)"><path d="M117 6V42"/><circle cx="127" cy="32" r="10"/><path d="M145 22V42M145 32.5C145 26.5 149 22 156 22"/><path d="M166 22V42"/><path d="M176 22L192 42M192 22L176 42"/></g>
+  <g stroke="url(#lgw32)" stroke-width="1.9" stroke-linecap="round" fill="none"><path d="M166 10.5L177 3.5M177 3.5L188.5 8.5M177 3.5L182 -7"/></g>
+  <circle cx="166" cy="10.5" r="4.6" fill="url(#lgw32)"/>
+  <circle cx="177" cy="3.5" r="3.3" fill="url(#lgw32)"/>
+  <circle cx="188.5" cy="8.5" r="2.7" fill="url(#lgw32)"/>
+  <circle cx="182" cy="-7" r="2.4" fill="url(#lgw32)"/></svg>
