@@ -12,7 +12,7 @@ window.DATABRIX_CONFIG = {
   email: 'thedatabrix@gmail.com',
   phone: '+92 326 5889969',              // shown on the site
   whatsapp: '923265889969',              // digits only, with country code, no + or spaces
-  location: 'Abbottabad, Pakistan',
+  location: 'Islamabad, Pakistan',
 
   // ---- Profiles / social links ----
   facebook: 'https://www.facebook.com/people/CodeVanta-Labs/61596270297538/',
